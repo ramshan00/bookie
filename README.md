@@ -1,12 +1,28 @@
-# Website
+# Physical AI & Humanoid Robotics - Website
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator. It includes a RAG (Retrieval-Augmented Generation) chatbot for interacting with the textbook content.
 
 ## Installation
 
 ```bash
 yarn
 ```
+
+## Environment Setup
+
+Before running the application, you need to set up the required environment variables:
+
+1. Copy the example environment file:
+```bash
+cp .env.example .env
+```
+
+2. Update the `.env` file with your actual credentials for:
+   - Neon PostgreSQL database URL
+   - Qdrant vector database URL and API key
+   - OpenAI API key
+
+For detailed setup instructions, see [ENV_SETUP.md](./ENV_SETUP.md).
 
 ## Local Development
 
@@ -15,6 +31,11 @@ yarn start
 ```
 
 This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+
+To run the backend server separately (for API development):
+```bash
+yarn backend-dev
+```
 
 ## Build
 

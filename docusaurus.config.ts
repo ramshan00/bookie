@@ -1,8 +1,11 @@
-import {themes as prismThemes} from 'prism-react-renderer';
-import type {Config} from '@docusaurus/types';
+import { themes as prismThemes } from 'prism-react-renderer';
+import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
+
+// Environment variables for API configuration
+const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://127.0.0.1:8000/api';
 
 const config: Config = {
   title: 'Physical AI & Humanoid Robotics',
@@ -74,6 +77,10 @@ const config: Config = {
     image: 'img/docusaurus-social-card.jpg',
     colorMode: {
       respectPrefersColorScheme: true,
+    },
+    // Add custom fields for API configuration
+    customFields: {
+      apiBaseUrl: API_BASE_URL,
     },
     navbar: {
       title: 'Physical AI & Humanoid Robotics',

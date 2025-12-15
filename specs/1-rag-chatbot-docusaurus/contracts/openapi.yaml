@@ -1,0 +1,136 @@
+openapi: 3.0.0
+info:
+  title: RAG Chatbot API
+  version: 1.0.0
+  description: API for the RAG Chatbot feature in the Docusaurus book
+servers:
+  - url: http://localhost:8000
+    description: Development server
+  - url: https://api.example.com
+    description: Production server
+paths:
+  /api/query:
+    post:
+      summary: Process a user query against the book content
+      description: Accepts a user question and optional selected text, returns a relevant answer based on book content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryRequest'
+      responses:
+        '200':
+          description: Successful response with answer
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryResponse'
+        '400':
+          description: Bad request - invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Bearer token for authentication (optional)
+  schemas:
+    QueryRequest:
+      type: object
+      required:
+        - question
+      properties:
+        question:
+          type: string
+          description: The user's question about the book content
+          example: "What are the key principles of the framework discussed in chapter 3?"
+        selected_text:
+          type: string
+          description: Optional text selected by the user on the current page
+          example: "The framework consists of three main principles: simplicity, maintainability, and scalability."
+        session_id:
+          type: string
+          description: Optional session identifier to maintain conversation context
+          format: uuid
+          example: "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+    QueryResponse:
+      type: object
+      required:
+        - answer
+        - session_id
+      properties:
+        answer:
+          type: string
+          description: The generated answer to the user's question
+          example: "The framework discussed in chapter 3 has three key principles: simplicity, maintainability, and scalability. These principles help ensure that the system remains easy to understand, modify, and extend over time."
+        session_id:
+          type: string
+          description: The session identifier, either provided or newly created
+          format: uuid
+          example: "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+        source_references:
+          type: array
+          description: Optional references to source documents used in the response
+          items:
+            $ref: '#/components/schemas/SourceReference'
+        metadata:
+          $ref: '#/components/schemas/ResponseMetadata'
+    SourceReference:
+      type: object
+      properties:
+        title:
+          type: string
+          description: Title of the source document
+          example: "Chapter 3: Framework Principles"
+        url:
+          type: string
+          description: URL to the source document
+          format: uri
+          example: "/docs/chapter3"
+        relevance_score:
+          type: number
+          description: Relevance score of the source to the query
+          format: float
+          minimum: 0
+          maximum: 1
+          example: 0.85
+    ResponseMetadata:
+      type: object
+      properties:
+        processing_time:
+          type: number
+          description: Time taken to process the query in milliseconds
+          example: 1250
+        tokens_used:
+          type: integer
+          description: Number of tokens used in the response
+          example: 45
+    ErrorResponse:
+      type: object
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+          description: Error code
+          example: "INVALID_INPUT"
+        message:
+          type: string
+          description: Human-readable error message
+          example: "Question field is required"
+        details:
+          type: object
+          description: Optional additional error details

@@ -1,0 +1,4 @@
+openai
+qdrant-client
+psycopg2-binary
+python-dotenv
