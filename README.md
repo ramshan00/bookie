@@ -1,62 +1,45 @@
+---
+title: Physical AI Bookiee Backend
+emoji: 📚
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Physical AI & Humanoid Robotics - Website
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator. It includes a RAG (Retrieval-Augmented Generation) chatbot for interacting with the textbook content.
+# Physical AI & Humanoid Robotics - Backend API
 
-## Installation
-
-```bash
-yarn
-```
-
-## Environment Setup
-
-Before running the application, you need to set up the required environment variables:
-
-1. Copy the example environment file:
-```bash
-cp .env.example .env
-```
-
-2. Update the `.env` file with your actual credentials for:
-   - Neon PostgreSQL database URL
-   - Qdrant vector database URL and API key
-   - OpenAI API key
-
-For detailed setup instructions, see [ENV_SETUP.md](./ENV_SETUP.md).
-
-## Local Development
-
-```bash
-yarn start
-```
-
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
-
-To run the backend server separately (for API development):
-```bash
-yarn backend-dev
-```
-
-## Build
-
-```bash
-yarn build
-```
-
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+This is the backend API for the Physical AI & Humanoid Robotics chatbot, designed to be deployed on Hugging Face Spaces.
 
 ## Deployment
 
-Using SSH:
+This application is configured for deployment on **Hugging Face Spaces** using Docker.
 
-```bash
-USE_SSH=true yarn deploy
-```
+- **SDK**: Docker
+- **Port**: 7860
+- **Framework**: FastAPI
 
-Not using SSH:
+## Local Development
 
-```bash
-GIT_USER=<Your GitHub username> yarn deploy
-```
+To run the backend locally:
 
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+1. **Setup Environment**:
+   ```bash
+   cp .env.example .env
+   # Edit .env with your keys
+   ```
+
+2. **Run Server**:
+   ```bash
+   pip install -r backend/requirements.txt
+   uvicorn backend.main:app --reload --port 8000
+   ```
+
+## API Documentation
+
+Once running, you can access the interactive API docs at:
+- Local: `http://localhost:8000/docs`
+- Spaces: `https://huggingface.co/spaces/<username>/<space-name>/docs`

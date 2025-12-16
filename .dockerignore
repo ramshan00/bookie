@@ -1,0 +1,10 @@
+node_modules
+build
+.git
+.venv
+.venv_verify
+__pycache__
+*.pyc
+.DS_Store
+.env
+.generated
